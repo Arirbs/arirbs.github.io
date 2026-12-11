@@ -1322,3 +1322,49 @@ ol {
     transition-duration: 0s !important;
   }
 }
+
+.project-breakdown {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 39rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.project-breakdown figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.project-breakdown figcaption strong {
+  color: var(--ink);
+}
+.project-breakdown ul {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+.project-breakdown li {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 3fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+.project-breakdown meter {
+  inline-size: 100%;
+  block-size: 0.85rem;
+  appearance: none;
+  background: none;
+}
+.project-breakdown meter::-webkit-meter-bar {
+  border: 0;
+  background: var(--accent-soft);
+}
+.project-breakdown meter::-webkit-meter-optimum-value {
+  background: var(--accent-bright);
+}
+.project-breakdown meter::-moz-meter-bar {
+  background: var(--accent-bright);
+}

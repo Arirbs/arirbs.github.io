@@ -20,11 +20,13 @@ function portrait() {
   </figure>`;
 }
 
-function contactLinks() {
+function contactLinks(location: "hero" | "contact") {
   return [
-    `<a class="text-link" href="${h(profile.github)}">${icon("github")} GitHub ${icon("upRight")}</a>`,
+    location === "hero" || !profile.linkedin
+      ? `<a class="text-link" href="${h(profile.github)}">${icon("github")} GitHub ${icon("upRight")}</a>`
+      : "",
     profile.linkedin
-      ? `<a class="text-link" href="${h(profile.linkedin)}">${icon("linkedin")} LinkedIn ${icon("upRight")}</a>`
+      ? `<a class="${location === "contact" ? "button button-primary" : "text-link"}" href="${h(profile.linkedin)}">${icon("linkedin")} LinkedIn ${icon("upRight")}</a>`
       : "",
     profile.email
       ? `<a class="text-link" href="mailto:${h(profile.email)}">${icon("mail")} E-mail ${icon("upRight")}</a>`
@@ -43,7 +45,7 @@ function hero() {
         <a class="button button-primary" href="#projetos">Conhecer projetos ${icon("arrow")}</a>
         ${profile.resume ? `<a class="button" href="#curriculo">Ver currículo ${icon("file")}</a>` : `<a class="button" href="#sobre">Sobre mim ${icon("down")}</a>`}
       </div>
-      <div class="hero-links">${contactLinks()}</div>
+      <div class="hero-links">${contactLinks("hero")}</div>
     </div>
     ${portrait()}
   </section>
@@ -147,7 +149,7 @@ function career() {
           .map(
             (item) => `<li>
           <span class="credential-icon">${icon("award")}</span>
-          <div><p>${h(item.issuer)} · ${h(item.period)}${item.hours ? ` · ${item.hours} h` : ""}</p><h4 lang="en">${h(item.title)}</h4>
+          <div><p>${h(item.issuer)} · ${h(item.period)}${item.hours ? ` · ${item.hours} h` : ""}</p><h4${item.language ? ` lang="${item.language}"` : ""}>${h(item.title)}</h4>
           ${item.code ? `<p>Código da credencial ${h(item.code)}</p>` : ""}
           ${item.skills ? `<p>${item.skills.map(h).join(" · ")}</p>` : ""}
           ${item.credential ? `<a class="text-link" href="${h(item.credential)}">Ver credencial ${icon("upRight")}</a>` : ""}</div>
@@ -167,7 +169,7 @@ function contact() {
     <div class="contact-panel">
       <div><p class="eyebrow"><span></span> Contato</p><h2 id="contact-title">Vamos conversar<span>?</span></h2>
       <p>Estou aberta a oportunidades e colaborações em tecnologia.</p></div>
-      <div class="contact-links">${contactLinks()}</div>
+      <div class="contact-links">${contactLinks("contact")}</div>
     </div>
   </section>`;
 }

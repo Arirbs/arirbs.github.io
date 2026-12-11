@@ -15,6 +15,12 @@
 - SaaS em destaque, com escopo planejado e ilustração conceitual. Participação gastronômica encerrada apresentada na trajetória. Dados opcionais de currículo, formação e credenciais prontos para inclusão quando confirmados.
 - CI de qualidade e workflow manual de publicação. A configuração de hospedagem continua no modo legado, até aprovação da mudança descrita no README.
 
+## Atualização de conteúdo
+
+- LinkedIn confirmado pela proprietária e usado como contato principal. GitHub disponível na apresentação e no rodapé.
+- Oito cursos dos certificados enviados incluídos com emissor, data e carga horária. PDFs, códigos de autenticação, planilha e CSV ficam fora do repositório.
+- Projeto de Python com contagem agregada por meio de pagamento. Página de Power BI e Excel com exemplos de fórmulas da planilha. Página de SQL com abordagem prática e documentação de consultas como próxima etapa.
+
 ## Validação e próxima ação
 
 - Instalação determinística, Prettier, Oxlint, TypeScript, build e Actionlint executados. Quatro testes de conteúdo e 15 testes Playwright passaram. O axe não registrou violações nas regras WCAG 2.2 AA verificadas, nos dois temas, nas sete rotas e no menu mobile aberto.

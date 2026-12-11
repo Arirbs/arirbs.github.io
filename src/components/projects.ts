@@ -89,6 +89,26 @@ const sectionList = (title: string, values?: string[]) =>
     ? `<section class="detail-section"><h2>${title}</h2><ul>${values.map((item) => `<li>${h(item)}</li>`).join("")}</ul></section>`
     : "";
 
+function projectBreakdown(breakdown: Project["breakdown"]) {
+  if (!breakdown) return "";
+  const total = breakdown.entries.reduce((sum, { count }) => sum + count, 0);
+  return `<section class="detail-section" aria-labelledby="breakdown-heading">
+    <h2 id="breakdown-heading">${h(breakdown.title)}</h2>
+    <figure class="project-breakdown">
+      <figcaption>${h(breakdown.description)} <strong>${total} registros no total.</strong></figcaption>
+      <ul>${breakdown.entries
+        .map(
+          ({ label, count }) => `<li>
+        <span>${h(label)}</span>
+        <meter min="0" max="${total}" value="${count}" aria-hidden="true"></meter>
+        <strong>${count}</strong>
+      </li>`,
+        )
+        .join("")}</ul>
+    </figure>
+  </section>`;
+}
+
 export function projectPage(project: Project) {
   const path = projectPath(project.slug);
   const links = [
@@ -118,6 +138,7 @@ export function projectPage(project: Project) {
       ${sectionText("Contexto", project.context)}
       ${sectionText("Problema de negócio", project.problem)}
       ${sectionText("Abordagem", project.solution)}
+      ${projectBreakdown(project.breakdown)}
       ${sectionText("Modelo de negócio", project.model)}
       ${sectionList("Minhas contribuições", project.contributions)}
       ${sectionList("Tecnologias e práticas", project.technologies)}

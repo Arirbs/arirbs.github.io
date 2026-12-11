@@ -32,7 +32,10 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
   await expect(page.locator("#trajetoria")).toContainText(
     "Plataforma Digital para o Setor Gastronômico",
   );
-  await expect(page.locator("#certificacoes li")).toHaveCount(3);
+  await expect(page.locator("#certificacoes li")).toHaveCount(11);
+  await expect(page.locator("#certificacoes")).toContainText(
+    "Fundação Bradesco · Escola Virtual · 14 de maio de 2025 · 4 h",
+  );
   await page
     .getByRole("navigation", { name: "Navegação principal" })
     .getByRole("link", { name: "Projetos" })
@@ -41,7 +44,7 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
   await page.locator(".header-contact").click();
   await expect(page).toHaveURL(/#contato$/);
   await expect(
-    page.locator("#contato").getByRole("link", { name: "GitHub" }),
+    page.locator("#inicio").getByRole("link", { name: "GitHub" }),
   ).toHaveAttribute("href", portfolio.profile.github);
 
   if (portfolio.profile.resume) {
@@ -127,6 +130,16 @@ test("rotas diretas dos projetos, metadados, escopo planejado e 404", async ({
     await expect(
       page.getByRole("link", { name: "Todos os projetos" }),
     ).toHaveAttribute("href", "/projetos/");
+    if (project.breakdown) {
+      const chart = page.getByRole("region", { name: project.breakdown.title });
+      await expect(chart).toContainText("200 registros no total");
+      await expect(chart.locator("li")).toHaveText([
+        "Cartão 56",
+        "Dinheiro 50",
+        "Pix 49",
+        "Boleto 45",
+      ]);
+    }
     if (project.planned) {
       await expect(
         page.getByRole("heading", { name: "Escopo planejado" }),

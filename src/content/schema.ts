@@ -69,6 +69,17 @@ const project = z
       .optional(),
     challenges: list.optional(),
     results: list.optional(),
+    breakdown: z
+      .strictObject({
+        title: text,
+        description: text,
+        entries: z
+          .array(
+            z.strictObject({ label: text, count: z.number().int().positive() }),
+          )
+          .min(2),
+      })
+      .optional(),
     learnings: list.optional(),
     demo: publicUrl.optional(),
     repository: publicUrl.optional(),
@@ -88,6 +99,7 @@ const project = z
 
 const certificate = z.strictObject({
   title: text,
+  language: z.enum(["pt-BR", "en"]).optional(),
   issuer: text,
   period: text,
   credential: publicUrl.optional(),

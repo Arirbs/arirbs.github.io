@@ -19,6 +19,8 @@ export const portfolio = portfolioSchema.parse({
       height: 512,
     },
     github: "https://github.com/Arirbs",
+    linkedin:
+      "https://www.linkedin.com/in/ariane-rocha-borges-dos-santos-9247b6213/",
   },
   areas: [
     { title: "Desenvolvimento de software", icon: "code" },
@@ -138,6 +140,16 @@ export const portfolio = portfolioSchema.parse({
       visual: "bi",
       solution:
         "Organização de indicadores em visualizações interativas para facilitar o acompanhamento e a exploração de informações.",
+      context:
+        "Um exemplo em Excel reúne vendas, comissões por vendedor e metas mensais. Ele ajuda a definir o que um painel comercial pode mostrar sobre volume de vendas e desempenho em relação às metas.",
+      implemented: [
+        "Consulta de valores por vendedor com PROCV e com a combinação de ÍNDICE e CORRESP.",
+        "Soma condicional por vendedor e período com SOMASES.",
+        "Exemplos de cálculo de comissão e sinalização de meta atingida na planilha.",
+      ],
+      learnings: [
+        "Antes de automatizar o painel, vale conferir se as fórmulas consultam as taxas e metas cadastradas ou usam valores fixos do exercício.",
+      ],
       technologies: ["Power BI", "Excel"],
     },
     {
@@ -152,6 +164,23 @@ export const portfolio = portfolioSchema.parse({
       visual: "python",
       solution:
         "Preparação dos dados com Pandas e exploração visual com Matplotlib.",
+      context:
+        "O arquivo de exemplo reúne registros de vendas com data, produto, valor e forma de pagamento.",
+      problem:
+        "Como comparar a frequência dos meios de pagamento sem identificar os clientes?",
+      learnings: [
+        "A contagem mostra quantos registros usaram cada meio de pagamento. Para comparar faturamento, seria preciso somar o campo de valor por meio.",
+      ],
+      breakdown: {
+        title: "Registros por forma de pagamento",
+        description: "Contagem agregada do CSV de exemplo.",
+        entries: [
+          { label: "Cartão", count: 56 },
+          { label: "Dinheiro", count: 50 },
+          { label: "Pix", count: 49 },
+          { label: "Boleto", count: 45 },
+        ],
+      },
       technologies: ["Python", "Pandas", "Matplotlib"],
     },
     {
@@ -164,6 +193,11 @@ export const portfolio = portfolioSchema.parse({
       categories: ["dados"],
       status: "Aplicação prática",
       visual: "sql",
+      context:
+        "Formas de pagamento e produtos são dimensões de uma venda. Consultas relacionais permitem preparar esses recortes para um relatório.",
+      solution:
+        "Uma consulta pode agrupar os registros por produto e período, contar vendas e somar valores. Antes de juntar tabelas, é importante conferir a cardinalidade das chaves para evitar duplicar registros e inflar totais.",
+      next: "Um próximo passo é documentar as consultas e mostrar como os totais foram conferidos.",
       technologies: [
         "SQL",
         "Modelagem de bancos de dados",
@@ -195,18 +229,72 @@ export const portfolio = portfolioSchema.parse({
   education: [],
   certificates: [
     {
+      title: "Ambiente de Desenvolvimento e Primeiros Passos com Python",
+      issuer: "DIO",
+      period: "9 de dezembro de 2026",
+      hours: 1,
+    },
+    {
+      title: "Introdução à Engenharia de Prompts",
+      issuer: "DIO",
+      period: "8 de dezembro de 2026",
+      hours: 1,
+    },
+    {
+      title:
+        "Potencializando Sua Jornada com Inteligência Artificial e Agentes",
+      issuer: "DIO",
+      period: "8 de dezembro de 2026",
+      hours: 7,
+    },
+    {
+      title:
+        "Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes",
+      issuer: "DIO",
+      period: "7 de dezembro de 2026",
+      hours: 2,
+    },
+    {
+      title:
+        "Potencializando Seus Estudos e Carreira com IA (Chatbots, Copilotos e Agentes)",
+      issuer: "DIO",
+      period: "7 de dezembro de 2026",
+      hours: 2,
+    },
+    {
+      title: "Análise de Dados no Power BI",
+      issuer: "Fundação Bradesco · Escola Virtual",
+      period: "14 de maio de 2025",
+      hours: 4,
+    },
+    {
+      title: "Administrando Banco de Dados",
+      issuer: "Fundação Bradesco · Escola Virtual",
+      period: "14 de maio de 2025",
+      hours: 15,
+    },
+    {
+      title: "Intensivão de Python",
+      issuer: "Hashtag Treinamentos",
+      period: "18 de maio de 2023",
+      hours: 8,
+    },
+    {
       title: "Google Data Analytics Professional Certificate",
       issuer: "Google",
+      language: "en",
       period: "Março de 2023",
     },
     {
       title: "Power BI Data Analyst Associate",
       issuer: "Microsoft",
+      language: "en",
       period: "Junho de 2023",
     },
     {
       title: "Tableau Desktop Specialist",
       issuer: "Tableau",
+      language: "en",
       period: "Agosto de 2023",
     },
   ],
