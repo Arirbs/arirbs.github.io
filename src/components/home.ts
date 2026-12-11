@@ -120,7 +120,9 @@ function career() {
         <h3 id="experience-title">Experiência</h3>
         <ol class="timeline">${experiences
           .map(
-            (item) => `<li>
+            (
+              item,
+            ) => `<li${item.catalogSlug ? ` id="experiencia-${h(item.catalogSlug)}"` : ""}>
           <p class="project-label">${h(item.kind)}${item.period ? ` <span>· ${h(item.period)}</span>` : ""}</p>
           <h4>${h(item.title)}</h4>
           ${item.organization ? `<p>${h(item.organization)}</p>` : ""}

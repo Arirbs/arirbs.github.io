@@ -41,6 +41,19 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
     .getByRole("link", { name: "Projetos" })
     .click();
   await expect(page).toHaveURL(/\/projetos\/$/);
+  const collaborations = page.getByRole("region", { name: "Colaborações" });
+  await expect(collaborations).toContainText(
+    "Participação em projeto colaborativo encerrado",
+  );
+  await collaborations
+    .getByRole("link", { name: "Plataforma Digital para o Setor Gastronômico" })
+    .click();
+  await expect(page).toHaveURL(
+    /#experiencia-plataforma-digital-setor-gastronomico$/,
+  );
+  await expect(
+    page.locator("#experiencia-plataforma-digital-setor-gastronomico"),
+  ).toContainText("Análise de requisitos");
   await page.locator(".header-contact").click();
   await expect(page).toHaveURL(/#contato$/);
   await expect(

@@ -208,6 +208,7 @@ export const portfolio = portfolioSchema.parse({
   experiences: [
     {
       title: "Plataforma Digital para o Setor Gastronômico",
+      catalogSlug: "plataforma-digital-setor-gastronomico",
       kind: "Participação em projeto colaborativo encerrado",
       period: "Novembro de 2026",
       summary:

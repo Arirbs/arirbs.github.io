@@ -1,3 +1,4 @@
+import { portfolio } from "../content/portfolio.ts";
 import { categories } from "../content/schema.ts";
 import type { Project } from "../content/schema.ts";
 import { site, projectPath } from "../content/site.ts";
@@ -45,6 +46,30 @@ export function projectCard(project: Project, heading: "h2" | "h3") {
   </article>`;
 }
 
+function projectCollaborations() {
+  const cards = portfolio.experiences.flatMap(
+    ({ catalogSlug, kind, period, title, summary }) =>
+      catalogSlug
+        ? [
+            `<article class="project-card">
+      <div class="project-copy">
+        <p class="project-label">${h(kind)}${period ? ` · ${h(period)}` : ""}</p>
+        <h3 class="project-title"><a href="/#experiencia-${h(catalogSlug)}">${h(title)}</a></h3>
+        <p class="project-summary">${h(summary)}</p>
+        <span class="card-arrow" aria-hidden="true">${icon("upRight")}</span>
+      </div>
+    </article>`,
+          ]
+        : [],
+  );
+  return cards.length
+    ? `<section class="catalog-collaborations" aria-labelledby="collaborations-title">
+    <h2 id="collaborations-title">Colaborações</h2>
+    ${cards.join("")}
+  </section>`
+    : "";
+}
+
 export function projectsPage(items: Project[]) {
   const body = `<div class="shell catalog">
     <a class="text-link breadcrumb" href="/">${icon("back")} Início</a>
@@ -67,6 +92,7 @@ export function projectsPage(items: Project[]) {
       <p>Nenhum projeto publicado nesta categoria.</p>
       <button class="button" type="button" data-reset>Ver todos os projetos ${icon("arrow")}</button>
     </div>
+    ${projectCollaborations()}
   </div>`;
   return layout(
     {

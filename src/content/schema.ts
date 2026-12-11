@@ -149,6 +149,7 @@ export const portfolioSchema = z
       z.strictObject({
         title: text,
         kind: text,
+        catalogSlug: slug.optional(),
         period: text.optional(),
         organization: text.optional(),
         summary: text,

@@ -17,6 +17,8 @@
 
 ## Atualização de conteúdo
 
+- A participação gastronômica encerrada também aparece em Projetos, na seção Colaborações, com link para o resumo em Trajetória.
+
 - LinkedIn confirmado pela proprietária e usado como contato principal. GitHub disponível na apresentação e no rodapé.
 - Oito cursos dos certificados enviados incluídos com emissor, data e carga horária. PDFs, códigos de autenticação, planilha e CSV ficam fora do repositório.
 - Projeto de Python com contagem agregada por meio de pagamento. Página de Power BI e Excel com exemplos de fórmulas da planilha. Página de SQL com abordagem prática e documentação de consultas como próxima etapa.
