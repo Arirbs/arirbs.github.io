@@ -122,7 +122,10 @@ test("filtros, URL compartilhável, categorias múltiplas, histórico e resultad
     page.getByRole("button", { name: "BI", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Desenvolvimento" }).click();
-  await expect(visible).toHaveCount(1);
+  await expect(visible).toHaveCount(2);
+  await expect(
+    visible.getByRole("link", { name: "Este portfólio" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "SaaS" }).click();
   await expect(visible.first()).toContainText(
     "Plataforma SaaS de Gestão Empresarial",
@@ -135,7 +138,7 @@ test("filtros, URL compartilhável, categorias múltiplas, histórico e resultad
     await expect(visible).toHaveCount(0);
   }
   await page.getByRole("button", { name: "Ver todos os projetos" }).click();
-  await expect(visible).toHaveCount(4);
+  await expect(visible).toHaveCount(5);
   await expect(
     page.getByRole("button", { name: "Todos", exact: true }),
   ).toBeFocused();
@@ -264,7 +267,7 @@ test("fallback sem JavaScript mantém navegação e projetos acessíveis", async
       .getByRole("navigation", { name: "Navegação principal" })
       .getByRole("link", { name: "Projetos" })
       .click();
-    await expect(page.locator(".catalog-grid article:visible")).toHaveCount(4);
+    await expect(page.locator(".catalog-grid article:visible")).toHaveCount(5);
   } finally {
     await context.close();
   }
@@ -397,4 +400,32 @@ test("painel de vendas aplica e limpa filtros combinados", async ({
   await expect(
     page.getByRole("link", { name: "Baixar consulta SQL" }),
   ).toHaveAttribute("href", "/assets/consulta-vendas.sql");
+});
+
+test("o estudo de caso do portfólio abre referências e demonstrações", async ({
+  page,
+}) => {
+  await page.goto("/projetos/");
+  await page.getByRole("link", { name: "Este portfólio", exact: true }).click();
+  await expect(page).toHaveURL(/\/projetos\/este-portfolio\/$/);
+  await expect(page.getByRole("link", { name: "Repositório" })).toHaveAttribute(
+    "href",
+    "https://github.com/Arirbs/arirbs.github.io",
+  );
+  const examples = page.getByRole("region", { name: "Veja o site em ação" });
+  await expect(
+    examples.getByRole("link", { name: "Explorar painel de vendas" }),
+  ).toHaveAttribute(
+    "href",
+    "/projetos/analise-e-visualizacao-de-dados/#painel-vendas",
+  );
+  await expect(
+    examples.getByRole("link", { name: "Ver consulta SQL" }),
+  ).toHaveAttribute(
+    "href",
+    "/projetos/consultas-e-analise-com-sql/#exemplo-sql",
+  );
+  await examples.getByRole("link", { name: "Ver caso de QA" }).click();
+  await expect(page).toHaveURL(/#caso-de-qa$/);
+  await expect(page.locator("#caso-de-qa")).toBeVisible();
 });

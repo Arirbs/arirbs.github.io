@@ -13,6 +13,6 @@ O checkout original continha uma única página HTML, com Tailwind executado no 
 
 O build copia os arquivos estáticos e gera `index.html`, o catálogo, um `index.html` por projeto público, sitemap, robots.txt e 404. GitHub Pages serve cada rota diretamente no domínio raiz. Os fragmentos legados `#projects`, `#skills`, `#about`, `#certifications` e `#contact` continuam disponíveis.
 
-O tema segue o sistema até o visitante escolher uma opção, armazenada localmente. Sem JavaScript, o tema do sistema, a navegação e todos os projetos permanecem disponíveis. O catálogo atual tem quatro projetos e filtros por categoria.
+O tema segue o sistema até o visitante escolher uma opção, armazenada localmente. Sem JavaScript, o tema do sistema, a navegação e todos os projetos permanecem disponíveis. O catálogo oferece filtros por categoria e uma seção de colaborações.
 
 Novas coleções públicas podem seguir o padrão de conteúdo validado e geração por rota. O idioma e a origem canônica ficam em `site.ts`. Para uma futura versão en-US, crie a coleção traduzida e seu próprio layout localizado, com sitemap, canonical e hreflang correspondentes.

@@ -11,11 +11,13 @@
 ## Implementação
 
 - Branch `feat/portfolio-redesign`. Gerador estático com TypeScript strict e Zod, CSS local, tipografia otimizada e interações nativas.
-- Home, catálogo filtrável, quatro páginas de projeto, trajetória, seis áreas de competências, certificações, contato, fallback sem JavaScript, 404 e SEO.
+- Home, catálogo filtrável, cinco páginas de projeto, trajetória, seis áreas de competências, certificações, contato, fallback sem JavaScript, 404 e SEO.
 - SaaS em destaque, com escopo planejado e ilustração conceitual. Participação gastronômica encerrada apresentada na trajetória. Dados opcionais de currículo, formação e credenciais prontos para inclusão quando confirmados.
 - CI de qualidade e workflow manual de publicação. A configuração de hospedagem continua no modo legado, até aprovação da mudança descrita no README.
 
 ## Atualização de conteúdo
+
+- Estudo de caso “Este portfólio” no catálogo, com captura da home, arquitetura, testes, repositório e links para o painel de vendas, a consulta SQL e o caso de QA.
 
 - Trajetória ampliada com Ciências da Computação na FMU, estágio de suporte técnico na Prefeitura Municipal de Juquitiba em 2024 e link para o SaaS atual, em desenvolvimento e testes.
 
@@ -30,9 +32,9 @@
 
 ## Validação e próxima ação
 
-- Instalação determinística, Prettier, Oxlint, TypeScript, build e Actionlint executados. Quatro testes de conteúdo e 15 testes Playwright passaram. O axe não registrou violações nas regras WCAG 2.2 AA verificadas, nos dois temas, nas sete rotas e no menu mobile aberto.
+- Instalação determinística, Prettier, Oxlint, TypeScript, build e Actionlint executados. Cinco testes de conteúdo e 17 testes Playwright passaram. O axe não registrou violações nas regras WCAG 2.2 AA verificadas, nos dois temas, nas oito rotas e no menu mobile aberto.
 - Viewports de 320, 375, 390, 768, 1024, 1440 e 1920 px sem overflow horizontal nem falhas de recursos essenciais. Revisão visual no Chromium com capturas em 390, 768 e 1440 px, em ambos os temas.
-- Verificação de 146 referências locais e do perfil público de GitHub por HTTPS. A auditoria npm não reportou vulnerabilidades e a varredura Gitleaks não encontrou segredos no histórico nem nas mudanças preparadas.
+- Verificação de 175 referências locais e do perfil público de GitHub por HTTPS. A auditoria npm não reportou vulnerabilidades e a varredura Gitleaks não encontrou segredos no histórico nem nas mudanças preparadas.
 - A prévia local responde na porta 3000 com noindex. O ambiente não disponibiliza portal HTTP para essa porta.
 - Pendências editoriais dependem de material confirmado da proprietária. Próxima ação: revisar a Pull Request e autorizar, quando for o caso, a transição de GitHub Pages e o deploy manual.
 

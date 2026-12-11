@@ -206,6 +206,45 @@ export const portfolio = portfolioSchema.parse({
         "Otimização de consultas",
       ],
     },
+    {
+      slug: "este-portfolio",
+      title: "Este portfólio",
+      summary:
+        "Como este site reúne projetos, demonstrações navegáveis e testes em um portfólio técnico.",
+      introduction:
+        "Este estudo de caso apresenta as escolhas de design, desenvolvimento e qualidade do portfólio que você está navegando.",
+      categories: ["desenvolvimento"],
+      status: "Aplicação prática",
+      visual: "portfolio",
+      example: "portfolio",
+      image: {
+        src: "/assets/portfolio-home.webp",
+        alt: "Página inicial do portfólio em tema escuro, com a apresentação e o retrato de Ariane Rocha",
+        width: 1120,
+        height: 632,
+      },
+      context:
+        "A versão anterior era uma página com foco em análise de dados. A revisão preservou os projetos existentes e abriu espaço para desenvolvimento, produtos digitais e QA.",
+      solution:
+        "O site gera páginas estáticas a partir de conteúdo validado. O catálogo, os temas e os exemplos interativos usam JavaScript nativo, e a navegação básica continua disponível com o JavaScript desativado.",
+      technologies: [
+        "TypeScript",
+        "HTML e CSS",
+        "JavaScript nativo",
+        "Playwright",
+        "axe",
+        "GitHub Actions",
+      ],
+      implemented: [
+        "Catálogo filtrável com uma página por projeto e uma demonstração de vendas com dados agregados.",
+        "Testes automatizados de navegação por teclado, acessibilidade, filtros e responsividade.",
+        "Build de prévia para revisar cada versão da Pull Request antes da publicação.",
+      ],
+      learnings: [
+        "Separar as páginas de projeto da apresentação principal permite mostrar contexto e evidências sem sobrecarregar a home.",
+      ],
+      repository: "https://github.com/Arirbs/arirbs.github.io",
+    },
   ],
   experiences: [
     {

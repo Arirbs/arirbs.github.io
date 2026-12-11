@@ -5,6 +5,7 @@ import {
   salesProducts,
   salesTotal,
 } from "../content/sales-demo.ts";
+import { projectPath } from "../content/site.ts";
 import { escapeHtml as h } from "./html.ts";
 import { icon } from "./icons.ts";
 
@@ -69,7 +70,7 @@ export function salesDashboard() {
     </details>
     <details class="demo-notes">
       <summary>Caso de QA · filtros combinados</summary>
-      <p>A regra é somar os registros que atendem aos dois filtros. A opção <strong>Limpar filtros</strong> deve restaurar a visão geral.</p>
+      <p id="caso-de-qa">A regra é somar os registros que atendem aos dois filtros. A opção <strong>Limpar filtros</strong> deve restaurar a visão geral.</p>
       <ol>
         <li>Abra o painel. O total inicial deve ser <strong>200 registros em 5 produtos</strong>.</li>
         <li>Selecione <strong>Janela</strong> e <strong>Pix</strong>. O gráfico deve mostrar somente Janela, com <strong>11 registros</strong>.</li>
@@ -94,5 +95,18 @@ export function sqlExample() {
       <tbody><tr><th scope="row">Janela</th><td>2</td></tr><tr><th scope="row">Espelho</th><td>1</td></tr></tbody>
     </table>
     <p class="button-row"><a class="button" href="${sqlPath}" download>Baixar consulta SQL ${icon("down")}</a></p>
+  </section>`;
+}
+
+export function portfolioExamples() {
+  const analysis = projectPath("analise-e-visualizacao-de-dados");
+  const sql = projectPath("consultas-e-analise-com-sql");
+  return `<section class="detail-section" aria-labelledby="portfolio-examples">
+    <h2 id="portfolio-examples">Veja o site em ação</h2>
+    <div class="button-row">
+      <a class="button" href="${analysis}#painel-vendas">Explorar painel de vendas ${icon("arrow")}</a>
+      <a class="button" href="${analysis}#caso-de-qa">Ver caso de QA ${icon("arrow")}</a>
+      <a class="button" href="${sql}#exemplo-sql">Ver consulta SQL ${icon("arrow")}</a>
+    </div>
   </section>`;
 }

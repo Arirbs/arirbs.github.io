@@ -5,7 +5,11 @@ import { site, projectPath } from "../content/site.ts";
 import { escapeHtml as h } from "./html.ts";
 import { icon } from "./icons.ts";
 import { layout } from "./layout.ts";
-import { salesDashboard, sqlExample } from "./project-examples.ts";
+import {
+  portfolioExamples,
+  salesDashboard,
+  sqlExample,
+} from "./project-examples.ts";
 
 function visual(project: Project) {
   if (project.image) {
@@ -25,6 +29,7 @@ function visual(project: Project) {
     </figure>`;
   }
   const graphic = {
+    portfolio: icon("code"),
     bi: `<div class="bar-art"><span></span><span></span><span></span><span></span><span></span></div>`,
     python: `<div class="plot-art"><span></span><span></span><span></span><span></span><span></span><span></span></div>`,
     sql: `<div class="db-art">${icon("database")}${icon("database")}${icon("database")}</div>`,
@@ -182,6 +187,7 @@ export function projectPage(project: Project) {
       ${sectionList("Resultados", project.results)}
       ${sectionList("Aprendizados", project.learnings)}
       ${sectionText("Perspectivas futuras", project.next)}
+      ${project.example === "portfolio" ? portfolioExamples() : ""}
       ${externalLinks.length ? `<div class="button-row">${externalLinks.join("")}</div>` : ""}
     </div>
   </article>`;
