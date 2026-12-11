@@ -248,6 +248,13 @@ export const portfolio = portfolioSchema.parse({
   ],
   experiences: [
     {
+      title: "DLP Technologies",
+      kind: "Experiência profissional",
+      period: "Atual · 1 ano",
+      summary:
+        "A empresa atua principalmente no desenvolvimento de software sob encomenda e tem treinamento em informática como atividade secundária.",
+    },
+    {
       title: "Plataforma Digital para o Setor Gastronômico",
       catalogSlug: "plataforma-digital-setor-gastronomico",
       kind: "Participação em projeto colaborativo encerrado",

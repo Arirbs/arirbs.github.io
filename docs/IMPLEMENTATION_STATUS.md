@@ -17,6 +17,8 @@
 
 ## Atualização de conteúdo
 
+- DLP Technologies incluída na trajetória como experiência atual de um ano, conforme informado pela proprietária. São descritas as atividades da empresa, com cargo e responsabilidades pessoais pendentes de confirmação.
+
 - Estudo de caso “Este portfólio” no catálogo, com captura da home, arquitetura, testes, repositório e links para o painel de vendas, a consulta SQL e o caso de QA.
 
 - Trajetória ampliada com Ciências da Computação na FMU, estágio de suporte técnico na Prefeitura Municipal de Juquitiba em 2024 e link para o SaaS atual, em desenvolvimento e testes.

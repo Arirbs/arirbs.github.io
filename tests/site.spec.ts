@@ -40,6 +40,12 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
     name: "Experiência",
     exact: true,
   });
+  const dlp = experience.getByRole("listitem").filter({
+    has: page.getByRole("heading", { name: "DLP Technologies", exact: true }),
+  });
+  await expect(dlp).toContainText("Atual · 1 ano");
+  await expect(dlp).toContainText("desenvolvimento de software sob encomenda");
+  await expect(dlp).toContainText("treinamento em informática");
   await expect(experience).toContainText("Prefeitura Municipal de Juquitiba");
   await expect(experience).toContainText("Estágio · 2024");
   const current = career.getByRole("region", { name: "Projeto atual" });
