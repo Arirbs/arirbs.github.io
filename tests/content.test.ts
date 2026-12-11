@@ -74,3 +74,25 @@ test("escapa conteúdo dinâmico em HTML e JSON-LD", () => {
   assert.ok(!safeJson({ value }).includes("<"));
   assert.deepEqual(JSON.parse(safeJson({ value })), { value });
 });
+
+test("a consulta SQLite conta cada venda confirmada uma vez", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { DatabaseSync } = await import("node:sqlite");
+  const sql = await readFile(
+    new URL("../public/assets/consulta-vendas.sql", import.meta.url),
+    "utf8",
+  );
+  const database = new DatabaseSync(":memory:");
+  try {
+    const rows = database
+      .prepare(sql)
+      .all()
+      .map((row) => ({ ...row }));
+    assert.deepEqual(rows, [
+      { produto: "Janela", vendas_confirmadas: 2 },
+      { produto: "Espelho", vendas_confirmadas: 1 },
+    ]);
+  } finally {
+    database.close();
+  }
+});

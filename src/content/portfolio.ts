@@ -138,6 +138,7 @@ export const portfolio = portfolioSchema.parse({
       categories: ["dados", "bi"],
       status: "Aplicação prática",
       visual: "bi",
+      example: "sales-dashboard",
       solution:
         "Organização de indicadores em visualizações interativas para facilitar o acompanhamento e a exploração de informações.",
       context:
@@ -193,11 +194,11 @@ export const portfolio = portfolioSchema.parse({
       categories: ["dados"],
       status: "Aplicação prática",
       visual: "sql",
+      example: "sales-sql",
       context:
         "Formas de pagamento e produtos são dimensões de uma venda. Consultas relacionais permitem preparar esses recortes para um relatório.",
       solution:
         "Uma consulta pode agrupar os registros por produto e período, contar vendas e somar valores. Antes de juntar tabelas, é importante conferir a cardinalidade das chaves para evitar duplicar registros e inflar totais.",
-      next: "Um próximo passo é documentar as consultas e mostrar como os totais foram conferidos.",
       technologies: [
         "SQL",
         "Modelagem de bancos de dados",

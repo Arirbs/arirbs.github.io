@@ -54,6 +54,7 @@ const project = z
     featured: z.boolean().default(false),
     public: z.boolean().default(true),
     visual: z.enum(["saas", "bi", "python", "sql"]),
+    example: z.enum(["sales-dashboard", "sales-sql"]).optional(),
     image: image.optional(),
     context: text.optional(),
     problem: text.optional(),

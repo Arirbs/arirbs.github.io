@@ -5,6 +5,7 @@ import { site, projectPath } from "../content/site.ts";
 import { escapeHtml as h } from "./html.ts";
 import { icon } from "./icons.ts";
 import { layout } from "./layout.ts";
+import { salesDashboard, sqlExample } from "./project-examples.ts";
 
 function visual(project: Project) {
   if (project.image) {
@@ -159,11 +160,12 @@ export function projectPage(project: Project) {
       ${project.participation ? `<p>${h(project.participation)}</p>` : ""}
       ${project.period ? `<p>${h(project.period)}</p>` : ""}
     </div>
-    ${visual(project)}
+    ${project.example === "sales-dashboard" ? salesDashboard() : visual(project)}
     <div class="detail-body">
       ${sectionText("Contexto", project.context)}
       ${sectionText("Problema de negócio", project.problem)}
       ${sectionText("Abordagem", project.solution)}
+      ${project.example === "sales-sql" ? sqlExample() : ""}
       ${projectBreakdown(project.breakdown)}
       ${sectionText("Modelo de negócio", project.model)}
       ${sectionList("Minhas contribuições", project.contributions)}

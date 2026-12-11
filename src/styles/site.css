@@ -1389,3 +1389,157 @@ ol {
 .project-breakdown meter::-moz-meter-bar {
   background: var(--accent-bright);
 }
+
+.sales-demo {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-end: 1.5rem;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+.sales-intro h2 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+}
+.sales-intro p {
+  max-inline-size: 36rem;
+  margin-block-start: 0.55rem;
+  color: var(--muted);
+}
+.sales-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.sales-filters > div {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1 1 11rem;
+  min-inline-size: 0;
+}
+.sales-filters label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.sales-filters select {
+  min-inline-size: 0;
+  min-block-size: 3.1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  background: var(--background);
+  color: var(--ink);
+  font: inherit;
+}
+.sales-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+.sales-metrics > div {
+  padding: 0.7rem clamp(0.35rem, 2vw, 1rem);
+}
+.sales-metrics > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.sales-metrics dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.sales-metrics dd {
+  margin-block-start: 0.25rem;
+  color: var(--accent);
+  font: 700 clamp(1.65rem, 4vw, 3.25rem)/1.15 var(--font-display);
+}
+.sales-chart figcaption {
+  margin-block-end: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.sales-chart ul {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+.sales-chart li {
+  display: grid;
+  grid-template-columns: minmax(7.25rem, 1fr) minmax(0, 4fr) 2.1rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+.sales-chart strong {
+  text-align: end;
+}
+.sales-chart meter {
+  inline-size: 100%;
+  block-size: 0.9rem;
+  appearance: none;
+  background: none;
+}
+.sales-chart meter::-webkit-meter-bar {
+  border: 0;
+  background: var(--accent-soft);
+}
+.sales-chart meter::-webkit-meter-optimum-value {
+  background: var(--accent-bright);
+}
+.sales-chart meter::-moz-meter-bar {
+  background: var(--accent-bright);
+}
+.demo-notes {
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface-subtle);
+}
+.demo-notes summary {
+  display: list-item;
+  min-block-size: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.demo-notes > :not(summary) {
+  margin: 0.4rem 0.85rem 0.85rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.demo-notes ol {
+  padding-inline-start: 1.25rem;
+}
+#exemplo-sql {
+  min-inline-size: 0;
+}
+.sql-example {
+  margin-block: 1rem;
+}
+.sql-example pre {
+  overflow: auto;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--background);
+  color: var(--ink);
+}
+.sql-results {
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.sql-results caption {
+  text-align: start;
+  font-weight: 800;
+}
+.sql-results th,
+.sql-results td {
+  padding: 0.45rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}

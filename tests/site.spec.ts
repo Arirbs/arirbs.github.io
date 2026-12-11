@@ -329,3 +329,54 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("painel de vendas aplica e limpa filtros combinados", async ({
+  page,
+  request,
+}) => {
+  await page.goto(projectPath("analise-e-visualizacao-de-dados"));
+  const dashboard = page.getByRole("region", { name: "Painel de vendas." });
+  const total = dashboard.locator("[data-sales-total]");
+  const products = dashboard.locator("[data-sales-count]");
+  const rows = dashboard.locator("[data-sales-row]:visible");
+  const product = dashboard.getByLabel("Produto", { exact: true });
+  const payment = dashboard.getByLabel("Forma de pagamento", { exact: true });
+  await expect(total).toHaveText("200");
+  await expect(products).toHaveText("5");
+  await expect(rows.first()).toHaveAttribute("data-product", "Janela");
+  await expect(rows.first().locator("strong")).toHaveText("45");
+
+  await payment.selectOption({ label: "Pix" });
+  await expect(total).toHaveText("49");
+  await expect(products).toHaveText("5");
+  await expect(rows.first()).toHaveAttribute("data-product", "Vidro Temperado");
+  await expect(rows.first().locator("strong")).toHaveText("13");
+
+  await product.selectOption({ label: "Janela" });
+  await expect(total).toHaveText("11");
+  await expect(products).toHaveText("1");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toHaveAttribute("data-product", "Janela");
+  await expect(rows.first().locator("strong")).toHaveText("11");
+  await expect(dashboard.getByRole("status")).toContainText(
+    "Total de registros no recorte — 11.",
+  );
+
+  await dashboard.getByRole("button", { name: "Limpar filtros" }).click();
+  await expect(total).toHaveText("200");
+  await expect(products).toHaveText("5");
+  await expect(product).toHaveValue("");
+  await expect(payment).toHaveValue("");
+
+  const csv = await request.get("/assets/vendas-agregadas.csv");
+  expect(csv.ok()).toBeTruthy();
+  expect(await csv.text()).toMatch(/^produto,pagamento,registros\n/);
+
+  await page.goto(projectPath("consultas-e-analise-com-sql"));
+  await expect(
+    page.getByRole("region", { name: /exemplo sql/i }),
+  ).toContainText("EXISTS");
+  await expect(
+    page.getByRole("link", { name: "Baixar consulta SQL" }),
+  ).toHaveAttribute("href", "/assets/consulta-vendas.sql");
+});

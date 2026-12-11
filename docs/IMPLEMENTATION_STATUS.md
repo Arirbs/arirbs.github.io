@@ -17,6 +17,9 @@
 
 ## Atualização de conteúdo
 
+- Demonstração web de vendas com filtros por produto e pagamento, CSV agregado e instruções de reprodução no Power BI. A contagem usa 200 registros de exemplo e exclui dados de clientes e valores monetários.
+- A página de SQL inclui uma consulta executável com dados fictícios, testada em SQLite. O caso de QA do painel cobre filtros combinados e restauração da visão geral em Playwright.
+
 - A participação gastronômica encerrada também aparece em Projetos, na seção Colaborações, com link para o resumo em Trajetória.
 
 - LinkedIn confirmado pela proprietária e usado como contato principal. GitHub disponível na apresentação e no rodapé.
