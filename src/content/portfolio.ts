@@ -248,11 +248,17 @@ export const portfolio = portfolioSchema.parse({
   ],
   experiences: [
     {
-      title: "DLP Technologies",
+      title: "Analista de Sistemas Júnior",
+      organization: "DLP Technologies",
       kind: "Experiência profissional",
       period: "Atual · 1 ano",
       summary:
         "A empresa atua principalmente no desenvolvimento de software sob encomenda e tem treinamento em informática como atividade secundária.",
+      contributions: [
+        "Levantamento de necessidades dos usuários, organização de regras de negócio e documentação de requisitos e cenários de teste.",
+        "Validação de funcionalidades, registro de falhas, retestes após ajustes e sugestões de melhoria nos fluxos de uso.",
+        "Organização de dados e preparação de indicadores ou relatórios para apoiar decisões.",
+      ],
     },
     {
       title: "Plataforma Digital para o Setor Gastronômico",

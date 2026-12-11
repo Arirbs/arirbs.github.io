@@ -17,7 +17,7 @@
 
 ## Atualização de conteúdo
 
-- DLP Technologies incluída na trajetória como experiência atual de um ano, conforme informado pela proprietária. São descritas as atividades da empresa, com cargo e responsabilidades pessoais pendentes de confirmação.
+- DLP Technologies incluída na trajetória como experiência atual de um ano. O título descritivo de Analista de Sistemas Júnior reúne as atividades confirmadas de requisitos, documentação, testes, usabilidade e análise de dados.
 
 - Estudo de caso “Este portfólio” no catálogo, com captura da home, arquitetura, testes, repositório e links para o painel de vendas, a consulta SQL e o caso de QA.
 
