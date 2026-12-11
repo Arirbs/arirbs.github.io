@@ -1,0 +1,37 @@
+# Estado da implementação
+
+## Diagnóstico e inventário
+
+- Base `dcbd16d`, equivalente à `origin/main` e à implantação ativa de GitHub Pages. Fonte de produção legada na raiz da `main`.
+- Três projetos legados preservados — análise e visualização de dados (Power BI e Excel), análise exploratória com Python (Pandas e Matplotlib) e consultas e análise com SQL. Os cards não continham demos, repositórios, datasets ou imagens próprias.
+- Três certificações legadas preservadas — Google Data Analytics Professional Certificate, Power BI Data Analyst Associate e Tableau Desktop Specialist. Os botões de credencial apontavam para `#`.
+- Preservados o retrato usado no site anterior, a experiência em vendas B2B e atendimento ao cliente e as competências descritas. Fontes e imagem do site agora são locais.
+- Currículo e formação acadêmica ausentes do checkout. O contato de e-mail usava um domínio de exemplo. LinkedIn, GitHub e Twitter eram placeholders. Confirmado o perfil público de GitHub pelo repositório. As métricas sem evidência no projeto Python permanecem no histórico legado.
+
+## Implementação
+
+- Branch `feat/portfolio-redesign`. Gerador estático com TypeScript strict e Zod, CSS local, tipografia otimizada e interações nativas.
+- Home, catálogo filtrável, quatro páginas de projeto, trajetória, seis áreas de competências, certificações, contato, fallback sem JavaScript, 404 e SEO.
+- SaaS em destaque, com escopo planejado e ilustração conceitual. Participação gastronômica encerrada apresentada na trajetória. Dados opcionais de currículo, formação e credenciais prontos para inclusão quando confirmados.
+- CI de qualidade e workflow manual de publicação. A configuração de hospedagem continua no modo legado, até aprovação da mudança descrita no README.
+
+## Validação e próxima ação
+
+- Instalação determinística, Prettier, Oxlint, TypeScript, build e Actionlint executados. Quatro testes de conteúdo e 15 testes Playwright passaram. O axe não registrou violações nas regras WCAG 2.2 AA verificadas, nos dois temas, nas sete rotas e no menu mobile aberto.
+- Viewports de 320, 375, 390, 768, 1024, 1440 e 1920 px sem overflow horizontal nem falhas de recursos essenciais. Revisão visual no Chromium com capturas em 390, 768 e 1440 px, em ambos os temas.
+- Verificação de 146 referências locais e do perfil público de GitHub por HTTPS. A auditoria npm não reportou vulnerabilidades e a varredura Gitleaks não encontrou segredos no histórico nem nas mudanças preparadas.
+- A prévia local responde na porta 3000 com noindex. O ambiente não disponibiliza portal HTTP para essa porta.
+- Pendências editoriais dependem de material confirmado da proprietária. Próxima ação: revisar a Pull Request e autorizar, quando for o caso, a transição de GitHub Pages e o deploy manual.
+
+### Lighthouse
+
+Lighthouse 13.8.0, Chromium 156, build servido em loopback, uma execução por configuração padrão mobile ou desktop. As quatro medições abaixo marcaram 100 em Performance, Acessibilidade, Boas práticas e SEO.
+
+| Página/configuração |    LCP | CLS |  TBT |
+| ------------------- | -----: | --: | ---: |
+| Início, mobile      | 1,43 s |   0 | 0 ms |
+| Início, desktop     | 0,34 s |   0 | 0 ms |
+| Catálogo, mobile    | 0,91 s |   0 | 0 ms |
+| SaaS, mobile        | 0,90 s |   0 | 0 ms |
+
+Os dados são laboratoriais e variam conforme dispositivo e rede. INP e Core Web Vitals de campo dependem de uso real após publicação.
