@@ -90,6 +90,7 @@ export const portfolio = portfolioSchema.parse({
       categories: ["saas", "desenvolvimento"],
       visual: "saas",
       featured: true,
+      showInCareer: true,
       context:
         "Negócios gastronômicos acompanham rotinas de operação, compras, atendimento e finanças. O projeto propõe reuni-las em um único ambiente de gestão.",
       model:
@@ -222,13 +223,25 @@ export const portfolio = portfolioSchema.parse({
       ],
     },
     {
+      title: "Estágio em suporte técnico",
+      organization: "Prefeitura Municipal de Juquitiba",
+      kind: "Estágio",
+      period: "2024",
+      summary:
+        "Atuação no suporte de informática da administração municipal, com manutenção de redes e computadores e atendimento técnico aos usuários.",
+      contributions: [
+        "Apoio à manutenção da infraestrutura de rede e dos computadores utilizados nas atividades da Prefeitura.",
+        "Assistência a usuários na identificação e na resolução de dificuldades técnicas no uso de computadores e da rede.",
+      ],
+    },
+    {
       title: "Vendas B2B e atendimento ao cliente",
       kind: "Experiência profissional",
       summary:
         "Experiência em vendas entre empresas e atendimento ao cliente, com foco em comunicação e entendimento de necessidades de negócio.",
     },
   ],
-  education: [],
+  education: [{ title: "Ciências da Computação", institution: "FMU" }],
   certificates: [
     {
       title: "Ambiente de Desenvolvimento e Primeiros Passos com Python",

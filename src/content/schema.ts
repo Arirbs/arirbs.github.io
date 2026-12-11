@@ -52,6 +52,7 @@ const project = z
     participation: text.optional(),
     period: text.optional(),
     featured: z.boolean().default(false),
+    showInCareer: z.boolean().optional(),
     public: z.boolean().default(true),
     visual: z.enum(["saas", "bi", "python", "sql"]),
     example: z.enum(["sales-dashboard", "sales-sql"]).optional(),
@@ -94,8 +95,8 @@ const project = z
     },
   )
   .refine(
-    (value) => !value.featured || value.public,
-    "Um projeto em destaque deve ser público.",
+    (value) => (!value.featured && !value.showInCareer) || value.public,
+    "Um projeto em destaque ou na trajetória deve ser público.",
   );
 
 const certificate = z.strictObject({

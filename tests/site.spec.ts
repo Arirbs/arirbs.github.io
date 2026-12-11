@@ -32,6 +32,24 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
   await expect(page.locator("#trajetoria")).toContainText(
     "Plataforma Digital para o Setor Gastronômico",
   );
+  const career = page.locator("#trajetoria");
+  const education = career.getByRole("region", { name: "Formação acadêmica" });
+  await expect(education).toContainText("FMU");
+  await expect(education).toContainText("Ciências da Computação");
+  const experience = career.getByRole("region", {
+    name: "Experiência",
+    exact: true,
+  });
+  await expect(experience).toContainText("Prefeitura Municipal de Juquitiba");
+  await expect(experience).toContainText("Estágio · 2024");
+  const current = career.getByRole("region", { name: "Projeto atual" });
+  await expect(current).toContainText("Em desenvolvimento — fase de testes");
+  await expect(
+    current.getByRole("link", { name: "Conhecer projeto" }),
+  ).toHaveAttribute(
+    "href",
+    projectPath("plataforma-saas-de-gestao-empresarial"),
+  );
   await expect(page.locator("#certificacoes li")).toHaveCount(11);
   await expect(page.locator("#certificacoes")).toContainText(
     "Fundação Bradesco · Escola Virtual · 14 de maio de 2025 · 4 h",

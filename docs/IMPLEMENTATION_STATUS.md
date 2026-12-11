@@ -17,6 +17,8 @@
 
 ## Atualização de conteúdo
 
+- Trajetória ampliada com Ciências da Computação na FMU, estágio de suporte técnico na Prefeitura Municipal de Juquitiba em 2024 e link para o SaaS atual, em desenvolvimento e testes.
+
 - Demonstração web de vendas com filtros por produto e pagamento, CSV agregado e instruções de reprodução no Power BI. A contagem usa 200 registros de exemplo e exclui dados de clientes e valores monetários.
 - A página de SQL inclui uma consulta executável com dados fictícios, testada em SQLite. O caso de QA do painel cobre filtros combinados e restauração da visão geral em Playwright.
 

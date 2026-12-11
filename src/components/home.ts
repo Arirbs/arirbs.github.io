@@ -1,6 +1,6 @@
 import { portfolio } from "../content/portfolio.ts";
 import type { Project } from "../content/schema.ts";
-import { site } from "../content/site.ts";
+import { projectPath, site } from "../content/site.ts";
 import { escapeHtml as h } from "./html.ts";
 import { icon } from "./icons.ts";
 import { layout } from "./layout.ts";
@@ -109,11 +109,29 @@ function skills() {
 }
 
 function career() {
-  const { experiences, certificates, education } = portfolio;
+  const { experiences, certificates, education, projects } = portfolio;
+  const currentProjects = projects.filter((project) => project.showInCareer);
   return `<section class="band" id="trajetoria" aria-labelledby="career-title">
   <div class="shell section career">
     <div><h2 id="career-title">Trajetória<span>.</span></h2></div>
     <div class="career-content">
+      ${
+        currentProjects.length
+          ? `<section aria-labelledby="current-project-title">
+        <h3 id="current-project-title">Projeto atual</h3>
+        <ol class="timeline">${currentProjects
+          .map(
+            (project) => `<li>
+          <p class="project-label">${h(project.status)}</p>
+          <h4>${h(project.title)}</h4>
+          <p>${h(project.summary)}</p>
+          <a class="text-link" href="${projectPath(project.slug)}">Conhecer projeto ${icon("arrow")}</a>
+        </li>`,
+          )
+          .join("")}</ol>
+      </section>`
+          : ""
+      }
       ${
         experiences.length
           ? `<section aria-labelledby="experience-title">
