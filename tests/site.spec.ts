@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { portfolio } from "../src/content/portfolio.ts";
-import { projectPath } from "../src/content/site.ts";
+import { projectPath, site } from "../src/content/site.ts";
 
 const projects = portfolio.projects.filter((project) => project.public);
 const paths = [
@@ -26,6 +26,13 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
   await page.getByRole("link", { name: "Conhecer projetos" }).click();
   await expect(page).toHaveURL(/#projetos$/);
   await expect(page.locator("#projetos article")).toHaveCount(4);
+  const footer = page.getByRole("navigation", { name: "Rodapé" });
+  await expect(
+    footer.getByRole("link", { name: "Código-fonte", exact: true }),
+  ).toHaveAttribute("href", site.repository);
+  await expect(
+    footer.getByRole("link", { name: "GitHub", exact: true }),
+  ).toHaveAttribute("href", portfolio.profile.github);
   await expect(page.locator("#projetos")).not.toContainText(
     "Plataforma Digital para o Setor Gastronômico",
   );
@@ -422,10 +429,11 @@ test("o estudo de caso do portfólio abre referências e demonstrações", async
   await page.goto("/projetos/");
   await page.getByRole("link", { name: "Este portfólio", exact: true }).click();
   await expect(page).toHaveURL(/\/projetos\/este-portfolio\/$/);
-  await expect(page.getByRole("link", { name: "Repositório" })).toHaveAttribute(
-    "href",
-    "https://github.com/Arirbs/arirbs.github.io",
-  );
+  const sourceLink = page
+    .locator(".detail-intro")
+    .getByRole("link", { name: "Ver código-fonte" });
+  await expect(sourceLink).toBeVisible();
+  await expect(sourceLink).toHaveAttribute("href", site.repository);
   const examples = page.getByRole("region", { name: "Veja o site em ação" });
   await expect(
     examples.getByRole("link", { name: "Explorar painel de vendas" }),

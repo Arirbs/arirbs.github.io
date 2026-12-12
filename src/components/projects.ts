@@ -143,9 +143,11 @@ function projectBreakdown(breakdown: Project["breakdown"]) {
 
 export function projectPage(project: Project) {
   const path = projectPath(project.slug);
+  const sourceRepository =
+    project.example === "portfolio" ? project.repository : undefined;
   const links = [
     ["Demonstração", project.demo],
-    ["Repositório", project.repository],
+    ["Repositório", sourceRepository ? undefined : project.repository],
     ["Documentação", project.documentation],
   ] as const;
   const externalLinks = links.flatMap(([label, url]) =>
@@ -159,6 +161,7 @@ export function projectPage(project: Project) {
       <p class="project-label">${project.categories.map((category) => categories[category]).join(" / ")}</p>
       <h1>${h(project.title)}</h1>
       <p>${h(project.introduction)}</p>
+      ${sourceRepository ? `<div class="button-row"><a class="button button-primary" href="${h(sourceRepository)}">${icon("github")} Ver código-fonte ${icon("upRight")}</a></div>` : ""}
     </header>
     <div class="detail-meta">
       <p class="status"><span></span>${h(project.status)}</p>

@@ -1119,6 +1119,9 @@ ol {
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+.detail-intro .button-row {
+  margin-block-start: 1.25rem;
+}
 .detail-intro h1 {
   max-inline-size: 65rem;
   margin-block-start: 0.45rem;
