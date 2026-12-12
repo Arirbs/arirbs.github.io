@@ -1,4 +1,5 @@
 import { portfolioSchema } from "./schema.ts";
+import { site } from "./site.ts";
 
 export const portfolio = portfolioSchema.parse({
   profile: {
@@ -243,7 +244,7 @@ export const portfolio = portfolioSchema.parse({
       learnings: [
         "Separar as páginas de projeto da apresentação principal permite mostrar contexto e evidências sem sobrecarregar a home.",
       ],
-      repository: "https://github.com/Arirbs/arirbs.github.io",
+      repository: site.repository,
     },
   ],
   experiences: [

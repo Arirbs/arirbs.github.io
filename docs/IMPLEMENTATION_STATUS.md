@@ -2,7 +2,7 @@
 
 ## Diagnóstico e inventário
 
-- Base `dcbd16d`, equivalente à `origin/main` e à implantação ativa de GitHub Pages. Fonte de produção legada na raiz da `main`.
+- Base histórica `dcbd16d`. A versão anterior usava a raiz da `main` como fonte de publicação no GitHub Pages.
 - Três projetos legados preservados — análise e visualização de dados (Power BI e Excel), análise exploratória com Python (Pandas e Matplotlib) e consultas e análise com SQL. Os cards não continham demos, repositórios, datasets ou imagens próprias.
 - Três certificações legadas preservadas — Google Data Analytics Professional Certificate, Power BI Data Analyst Associate e Tableau Desktop Specialist. Os botões de credencial apontavam para `#`.
 - Preservados o retrato usado no site anterior, a experiência em vendas B2B e atendimento ao cliente e as competências descritas. Fontes e imagem do site agora são locais.
@@ -13,9 +13,11 @@
 - Branch `feat/portfolio-redesign`. Gerador estático com TypeScript strict e Zod, CSS local, tipografia otimizada e interações nativas.
 - Home, catálogo filtrável, cinco páginas de projeto, trajetória, seis áreas de competências, certificações, contato, fallback sem JavaScript, 404 e SEO.
 - SaaS em destaque, com escopo planejado e ilustração conceitual. Participação gastronômica encerrada apresentada na trajetória. Dados opcionais de currículo, formação e credenciais prontos para inclusão quando confirmados.
-- CI de qualidade e workflow manual de publicação. A configuração de hospedagem continua no modo legado, até aprovação da mudança descrita no README.
+- CI de qualidade e workflow manual de publicação. O GitHub Pages usa GitHub Actions desde a publicação da Pull Request #1.
 
 ## Atualização de conteúdo
+
+- O código-fonte fica acessível no rodapé e no início da página “Este portfólio”, com links para o repositório.
 
 - DLP Technologies incluída na trajetória como experiência atual de um ano. O título descritivo de Analista de Sistemas Júnior reúne as atividades confirmadas de requisitos, documentação, testes, usabilidade e análise de dados.
 

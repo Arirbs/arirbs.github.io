@@ -41,7 +41,7 @@ function header(active?: "home" | "projects") {
 function footer() {
   return `<footer class="site-footer"><div class="shell footer-inner">
     ${brand()}
-    <nav aria-label="Rodapé"><a href="/projetos/">Projetos</a><a href="/#contato">Contato</a><a href="${h(profile.github)}">GitHub ${icon("upRight")}</a></nav>
+    <nav aria-label="Rodapé"><a href="/projetos/">Projetos</a><a href="/#contato">Contato</a><a href="${h(profile.github)}">GitHub ${icon("upRight")}</a><a href="${h(site.repository)}">Código-fonte ${icon("upRight")}</a></nav>
     <a class="back-top" href="#topo">Voltar ao topo ${icon("upRight")}</a>
   </div></footer>`;
 }
