@@ -145,6 +145,7 @@ function career() {
           <h4>${h(item.title)}</h4>
           ${item.organization ? `<p>${h(item.organization)}</p>` : ""}
           <p>${h(item.summary)}</p>
+          ${item.sourceNote ? `<p class="project-source-note">${h(item.sourceNote)}</p>` : ""}
           ${item.contributions ? `<ul>${item.contributions.map((entry) => `<li>${h(entry)}</li>`).join("")}</ul>` : ""}
         </li>`,
           )

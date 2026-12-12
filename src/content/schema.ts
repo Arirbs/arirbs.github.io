@@ -85,6 +85,7 @@ const project = z
     learnings: list.optional(),
     demo: publicUrl.optional(),
     repository: publicUrl.optional(),
+    sourceNote: text.optional(),
     documentation: publicUrl.optional(),
   })
   .refine(
@@ -97,6 +98,10 @@ const project = z
   .refine(
     (value) => (!value.featured && !value.showInCareer) || value.public,
     "Um projeto em destaque ou na trajetória deve ser público.",
+  )
+  .refine(
+    (value) => !value.sourceNote || !value.repository,
+    "Um projeto com aviso de código indisponível não pode ter link de repositório.",
   );
 
 const certificate = z.strictObject({
@@ -152,6 +157,7 @@ export const portfolioSchema = z
         title: text,
         kind: text,
         catalogSlug: slug.optional(),
+        sourceNote: text.optional(),
         period: text.optional(),
         organization: text.optional(),
         summary: text,

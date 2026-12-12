@@ -88,6 +88,7 @@ export const portfolio = portfolioSchema.parse({
         "Plataforma colaborativa por assinatura, voltada inicialmente ao setor gastronômico, para reunir processos operacionais, administrativos, financeiros e estratégicos.",
       status: "Em desenvolvimento — fase de testes",
       participation: "Projeto colaborativo",
+      sourceNote: "Código-fonte privado — projeto comercial em desenvolvimento",
       categories: ["saas", "desenvolvimento"],
       visual: "saas",
       featured: true,
@@ -264,6 +265,7 @@ export const portfolio = portfolioSchema.parse({
     {
       title: "Plataforma Digital para o Setor Gastronômico",
       catalogSlug: "plataforma-digital-setor-gastronomico",
+      sourceNote: "Código-fonte não disponibilizado — projeto colaborativo",
       kind: "Participação em projeto colaborativo encerrado",
       period: "Novembro de 2026",
       summary:
