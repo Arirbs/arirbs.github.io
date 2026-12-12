@@ -1,0 +1,21 @@
+produto,pagamento,registros
+Box de Banheiro,Boleto,7
+Box de Banheiro,Cartão,16
+Box de Banheiro,Dinheiro,11
+Box de Banheiro,Pix,7
+Espelho,Boleto,13
+Espelho,Cartão,13
+Espelho,Dinheiro,9
+Espelho,Pix,9
+Janela,Boleto,8
+Janela,Cartão,10
+Janela,Dinheiro,16
+Janela,Pix,11
+Porta de Vidro,Boleto,9
+Porta de Vidro,Cartão,10
+Porta de Vidro,Dinheiro,5
+Porta de Vidro,Pix,9
+Vidro Temperado,Boleto,8
+Vidro Temperado,Cartão,7
+Vidro Temperado,Dinheiro,9
+Vidro Temperado,Pix,13

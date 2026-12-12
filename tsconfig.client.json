@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "rootDir": "src/client",
+    "outDir": ".cache/client",
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "types": []
+  },
+  "include": ["src/client/*.ts"]
+}
