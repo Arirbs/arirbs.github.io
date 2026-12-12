@@ -37,6 +37,15 @@ function visual(project: Project) {
   return `<div class="project-visual visual-${project.visual}" aria-hidden="true">${graphic}</div>`;
 }
 
+function projectSource({ repository, sourceNote }: Project) {
+  if (sourceNote) {
+    return `<p class="project-source-note">${h(sourceNote)}</p>`;
+  }
+  return repository
+    ? `<a class="button button-primary project-source-link" href="${h(repository)}" rel="noreferrer">${icon("github")} Ver código-fonte ${icon("upRight")}</a>`
+    : "";
+}
+
 export function projectCard(project: Project, heading: "h2" | "h3") {
   const { featured } = project;
   return `<article class="project-card${featured ? " project-featured" : ""}" data-categories="${project.categories.join(" ")}">
@@ -47,6 +56,7 @@ export function projectCard(project: Project, heading: "h2" | "h3") {
       ${featured ? `<p class="status"><span></span>${h(project.status)}</p>` : ""}
       <p class="project-summary">${h(project.summary)}</p>
       ${project.technologies ? `<ul class="tags" aria-label="Tecnologias">${project.technologies.map((item) => `<li>${h(item)}</li>`).join("")}</ul>` : ""}
+      ${projectSource(project)}
       <span class="card-arrow" aria-hidden="true">${icon("upRight")}</span>
     </div>
   </article>`;
@@ -54,7 +64,7 @@ export function projectCard(project: Project, heading: "h2" | "h3") {
 
 function projectCollaborations() {
   const cards = portfolio.experiences.flatMap(
-    ({ catalogSlug, kind, period, title, summary }) =>
+    ({ catalogSlug, kind, period, title, summary, sourceNote }) =>
       catalogSlug
         ? [
             `<article class="project-card">
@@ -62,6 +72,7 @@ function projectCollaborations() {
         <p class="project-label">${h(kind)}${period ? ` · ${h(period)}` : ""}</p>
         <h3 class="project-title"><a href="/#experiencia-${h(catalogSlug)}">${h(title)}</a></h3>
         <p class="project-summary">${h(summary)}</p>
+        ${sourceNote ? `<p class="project-source-note">${h(sourceNote)}</p>` : ""}
         <span class="card-arrow" aria-hidden="true">${icon("upRight")}</span>
       </div>
     </article>`,
@@ -143,11 +154,9 @@ function projectBreakdown(breakdown: Project["breakdown"]) {
 
 export function projectPage(project: Project) {
   const path = projectPath(project.slug);
-  const sourceRepository =
-    project.example === "portfolio" ? project.repository : undefined;
+  const source = projectSource(project);
   const links = [
     ["Demonstração", project.demo],
-    ["Repositório", sourceRepository ? undefined : project.repository],
     ["Documentação", project.documentation],
   ] as const;
   const externalLinks = links.flatMap(([label, url]) =>
@@ -161,7 +170,7 @@ export function projectPage(project: Project) {
       <p class="project-label">${project.categories.map((category) => categories[category]).join(" / ")}</p>
       <h1>${h(project.title)}</h1>
       <p>${h(project.introduction)}</p>
-      ${sourceRepository ? `<div class="button-row"><a class="button button-primary" href="${h(sourceRepository)}">${icon("github")} Ver código-fonte ${icon("upRight")}</a></div>` : ""}
+      ${source ? `<div class="button-row">${source}</div>` : ""}
     </header>
     <div class="detail-meta">
       <p class="status"><span></span>${h(project.status)}</p>

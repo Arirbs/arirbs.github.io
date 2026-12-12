@@ -84,6 +84,12 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
   await expect(collaborations).toContainText(
     "Participação em projeto colaborativo encerrado",
   );
+  await expect(collaborations).toContainText(
+    "Código-fonte não disponibilizado — projeto colaborativo",
+  );
+  await expect(
+    collaborations.getByRole("link", { name: "Ver código-fonte" }),
+  ).toHaveCount(0);
   await collaborations
     .getByRole("link", { name: "Plataforma Digital para o Setor Gastronômico" })
     .click();
@@ -427,6 +433,12 @@ test("o estudo de caso do portfólio abre referências e demonstrações", async
   page,
 }) => {
   await page.goto("/projetos/");
+  const cardSource = page
+    .locator(".project-card")
+    .filter({ has: page.getByRole("heading", { name: "Este portfólio" }) })
+    .getByRole("link", { name: "Ver código-fonte" });
+  await expect(cardSource).toHaveAttribute("href", site.repository);
+  await cardSource.click({ trial: true });
   await page.getByRole("link", { name: "Este portfólio", exact: true }).click();
   await expect(page).toHaveURL(/\/projetos\/este-portfolio\/$/);
   const sourceLink = page
@@ -434,6 +446,7 @@ test("o estudo de caso do portfólio abre referências e demonstrações", async
     .getByRole("link", { name: "Ver código-fonte" });
   await expect(sourceLink).toBeVisible();
   await expect(sourceLink).toHaveAttribute("href", site.repository);
+  await expect(sourceLink).toHaveAttribute("rel", "noreferrer");
   const examples = page.getByRole("region", { name: "Veja o site em ação" });
   await expect(
     examples.getByRole("link", { name: "Explorar painel de vendas" }),
@@ -450,4 +463,24 @@ test("o estudo de caso do portfólio abre referências e demonstrações", async
   await examples.getByRole("link", { name: "Ver caso de QA" }).click();
   await expect(page).toHaveURL(/#caso-de-qa$/);
   await expect(page.locator("#caso-de-qa")).toBeVisible();
+});
+
+test("o SaaS mostra o aviso sem expor um link de código-fonte", async ({
+  page,
+}) => {
+  const note = "Código-fonte privado — projeto comercial em desenvolvimento";
+  for (const path of ["/", "/projetos/"]) {
+    await page.goto(path);
+    const card = page.locator(".project-featured");
+    await expect(card.getByText(note)).toBeVisible();
+    await expect(
+      card.getByRole("link", { name: "Ver código-fonte" }),
+    ).toHaveCount(0);
+  }
+  await page.goto(projectPath("plataforma-saas-de-gestao-empresarial"));
+  const detail = page.locator(".project-detail");
+  await expect(detail.getByText(note)).toBeVisible();
+  await expect(
+    detail.getByRole("link", { name: "Ver código-fonte" }),
+  ).toHaveCount(0);
 });

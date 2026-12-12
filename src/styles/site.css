@@ -609,6 +609,14 @@ ol {
   color: var(--muted);
   font-size: 0.92rem;
 }
+.project-source-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.project-card .project-source-link {
+  position: relative;
+  z-index: 2;
+}
 .tags {
   display: flex;
   flex-wrap: wrap;
